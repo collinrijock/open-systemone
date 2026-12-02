@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-label="Head-to-head benchmark comparing TypeSafe jev-1.14.0 against our 9B PointerHead replica and zero-shot 35B-A3B FP8 across accuracy, calibration, and live HTTP latency">
+  <defs>
+    <style>
+      .bg { fill: #0e1015; }
+      .panel { fill: #161922; stroke: #2a2f3d; stroke-width: 1.2; rx: 12; }
+      .title { font: 600 21px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #f3f5f8; letter-spacing: -0.4px; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #9aa3b2; }
+      .kpi-v { font: 700 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #f3f5f8; }
+      .kpi-g { font: 700 24px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #4ade80; }
+      .kpi-l { font: 400 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #9aa3b2; }
+      .sec { font: 600 13.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #e6ebf2; }
+      .lbl { font: 400 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #9aa3b2; }
+      .val { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #e6ebf2; }
+      .val-win { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #4ade80; }
+      .val-warn { font: 600 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #fbbf24; }
+      .track { fill: #222736; rx: 4; }
+      .b-jev { fill: #7c8599; rx: 4; }
+      .b-9b { fill: #4f7cff; rx: 4; }
+      .b-35b { fill: #38bdf8; rx: 4; }
+    </style>
+  </defs>
+  <rect class="bg" width="900" height="540" rx="16" />
+
+  <text x="36" y="44" class="title">Head-to-head: open 9B PointerHead vs hosted jev-1.14.0</text>
+  <text x="36" y="66" class="sub">Full 784-question unseen-source transfer-v1/test (2-dp rounded) + live same-client HTTP on 1× L40S.</text>
+
+  <!-- KPI strip -->
+  <rect x="36" y="84" width="262" height="72" class="panel" />
+  <text x="54" y="118" class="kpi-v">79.6% <tspan font-size="14" font-weight="400" fill="#9aa3b2">vs 82.0%</tspan></text>
+  <text x="54" y="140" class="kpi-l">784 unseen OOD (9B PointerHead)</text>
+
+  <rect x="319" y="84" width="262" height="72" class="panel" />
+  <text x="337" y="118" class="kpi-g">0.058 <tspan font-size="14" font-weight="400" fill="#9aa3b2">vs 0.071</tspan></text>
+  <text x="337" y="140" class="kpi-l">OOD calibration error (ECE, lower better)</text>
+
+  <rect x="602" y="84" width="262" height="72" class="panel" />
+  <text x="620" y="118" class="kpi-g">1.38–1.59×</text>
+  <text x="620" y="140" class="kpi-l">Faster live HTTP (short text &amp; image)</text>
+
+  <!-- Legend -->
+  <rect x="36" y="174" width="11" height="11" class="b-jev" />
+  <text x="54" y="184" class="lbl">jev-1.14.0 (hosted)</text>
+  <rect x="220" y="174" width="11" height="11" class="b-9b" />
+  <text x="238" y="184" class="lbl">9B PointerHead (shipping)</text>
+  <rect x="460" y="174" width="11" height="11" class="b-35b" />
+  <text x="478" y="184" class="lbl">35B-A3B FP8 zero-shot (research)</text>
+
+  <!-- Left column: Accuracy -->
+  <rect x="36" y="200" width="406" height="308" class="panel" />
+  <text x="54" y="226" class="sec">Accuracy (higher is better)</text>
+
+  <!-- Row 1: All 8 unseen -->
+  <text x="54" y="252" class="lbl">All 8 unseen OOD sources (N=784)</text>
+  <text x="54" y="272" class="lbl">jev</text><rect x="108" y="262" width="256" height="11" class="track" /><rect x="108" y="262" width="210" height="11" class="b-jev" /><text x="374" y="272" class="val">82.0%</text>
+  <text x="54" y="290" class="lbl">9B ptr</text><rect x="108" y="280" width="256" height="11" class="track" /><rect x="108" y="280" width="204" height="11" class="b-9b" /><text x="374" y="290" class="val">79.6%</text>
+  <text x="54" y="308" class="lbl">35B zs</text><rect x="108" y="298" width="256" height="11" class="track" /><rect x="108" y="298" width="207" height="11" class="b-35b" /><text x="374" y="308" class="val">80.9%</text>
+
+  <!-- Row 2: 7 of 8 ex-MMLU -->
+  <text x="54" y="336" class="lbl">7 of 8 unseen sources ex-MMLU (N=668)</text>
+  <text x="54" y="356" class="lbl">jev</text><rect x="108" y="346" width="256" height="11" class="track" /><rect x="108" y="346" width="207" height="11" class="b-jev" /><text x="374" y="356" class="val">80.7%</text>
+  <text x="54" y="374" class="lbl">9B ptr</text><rect x="108" y="364" width="256" height="11" class="track" /><rect x="108" y="364" width="210" height="11" class="b-9b" /><text x="374" y="374" class="val-win">82.2%</text>
+  <text x="54" y="392" class="lbl">35B zs</text><rect x="108" y="382" width="256" height="11" class="track" /><rect x="108" y="382" width="210" height="11" class="b-35b" /><text x="374" y="392" class="val-win">82.0%</text>
+
+  <!-- Row 3: MMLU only -->
+  <text x="54" y="420" class="lbl">MMLU only (N=116): the entire OOD gap</text>
+  <text x="54" y="440" class="lbl">jev</text><rect x="108" y="430" width="256" height="11" class="track" /><rect x="108" y="430" width="230" height="11" class="b-jev" /><text x="374" y="440" class="val">89.7%</text>
+  <text x="54" y="458" class="lbl">9B ptr</text><rect x="108" y="448" width="256" height="11" class="track" /><rect x="108" y="448" width="166" height="11" class="b-9b" /><text x="374" y="458" class="val-warn">64.7%</text>
+  <text x="54" y="476" class="lbl">35B zs</text><rect x="108" y="466" width="256" height="11" class="track" /><rect x="108" y="466" width="190" height="11" class="b-35b" /><text x="374" y="476" class="val">74.1%</text>
+
+  <!-- Right column: Fine-tuning upside + HTTP latency -->
+  <rect x="458" y="200" width="406" height="146" class="panel" />
+  <text x="476" y="226" class="sec">Fine-tuning upside (held-out vision, N=170)</text>
+  <text x="476" y="248" class="lbl">Closed Jev is zero-shot; open 9B trains on your frames</text>
+  <text x="476" y="276" class="lbl">jev zs</text><rect x="536" y="266" width="250" height="13" class="track" /><rect x="536" y="266" width="191" height="13" class="b-jev" /><text x="796" y="277" class="val">76.5%</text>
+  <text x="476" y="302" class="lbl">9B ft</text><rect x="536" y="292" width="250" height="13" class="track" /><rect x="536" y="292" width="248" height="13" class="b-9b" /><text x="796" y="303" class="val-win">99.4%</text>
+  <text x="476" y="330" class="lbl">Pixel-only ablation on wrist grasp check: 80/80 (100%)</text>
+
+  <rect x="458" y="362" width="406" height="146" class="panel" />
+  <text x="476" y="388" class="sec">Live HTTP round-trip p50 (lower is better)</text>
+  <text x="476" y="416" class="lbl">Text · Jev</text><rect x="556" y="406" width="222" height="11" class="track" /><rect x="556" y="406" width="156" height="11" class="b-jev" /><text x="788" y="416" class="val">233 ms</text>
+  <text x="476" y="434" class="lbl">Text · 9B</text><rect x="556" y="424" width="222" height="11" class="track" /><rect x="556" y="424" width="113" height="11" class="b-9b" /><text x="788" y="434" class="val-win">169 ms</text>
+  <text x="476" y="460" class="lbl">Img · Jev</text><rect x="556" y="450" width="222" height="11" class="track" /><rect x="556" y="450" width="222" height="11" class="b-jev" /><text x="788" y="460" class="val">331 ms</text>
+  <text x="476" y="478" class="lbl">Img · 9B</text><rect x="556" y="468" width="222" height="11" class="track" /><rect x="556" y="468" width="140" height="11" class="b-9b" /><text x="788" y="478" class="val-win">208 ms</text>
+  <text x="476" y="498" class="lbl">25/25 exact wire-schema parity · 4Q img batch: 212 vs 304ms</text>
+</svg>

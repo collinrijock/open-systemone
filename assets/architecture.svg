@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Single-pass System One architecture: shared state prefill once, cloned hybrid cache per question with zero leakage, and a 256-dim bilinear pointer head">
+  <defs>
+    <style>
+      .bg { fill: #0e1015; }
+      .card { fill: #161922; stroke: #2a2f3d; stroke-width: 1.5; rx: 14; }
+      .card-accent { fill: #141b28; stroke: #4f7cff; stroke-width: 1.8; rx: 14; }
+      .pill { fill: #1e2330; stroke: #2f3647; stroke-width: 1; rx: 8; }
+      .title { font: 600 22px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #f3f5f8; letter-spacing: -0.4px; }
+      .sub { font: 400 13.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #9aa3b2; }
+      .h3 { font: 600 15.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #f3f5f8; }
+      .body { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #a7b0c0; }
+      .mono { font: 500 12px 'DejaVu Sans Mono', ui-monospace, monospace; fill: #c8d1e0; }
+      .mono-dim { font: 400 11.5px 'DejaVu Sans Mono', ui-monospace, monospace; fill: #8b95a7; }
+      .accent-txt { font: 600 12px 'DejaVu Sans Mono', ui-monospace, monospace; fill: #7aa2ff; }
+      .red-txt { font: 600 12px 'DejaVu Sans Mono', ui-monospace, monospace; fill: #f87171; }
+      .green-txt { font: 600 12px 'DejaVu Sans Mono', ui-monospace, monospace; fill: #4ade80; }
+      .line-accent { stroke: #4f7cff; stroke-width: 1.8; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f7cff" />
+    </marker>
+  </defs>
+  <rect class="bg" width="900" height="520" rx="16" />
+
+  <!-- Header -->
+  <text x="36" y="46" class="title">Single-pass System One architecture (zero text decoding)</text>
+  <text x="36" y="70" class="sub">Read text and images once, branch the hybrid cache per question with zero cross-talk, score up to 255 options via a pointer head.</text>
+
+  <!-- Stage 1 -->
+  <rect x="36" y="94" width="828" height="110" class="card" />
+  <text x="58" y="124" class="h3">1. Shared State Prefill  (runs once per request)</text>
+  <text x="526" y="124" class="mono">Qwen3.5-9B + LoRA r=16</text>
+  <text x="720" y="124" class="red-txt">248k lm_head</text>
+  <line x1="718" y1="119" x2="812" y2="119" stroke="#f87171" stroke-width="1.6" />
+  <text x="58" y="150" class="body">State text / JSON and optional images run once through the early-fusion ViT and 3:1 Gated DeltaNet + full-attention backbone.</text>
+  <rect x="58" y="164" width="372" height="26" class="pill" />
+  <text x="70" y="181" class="mono-dim">Output: compact hybrid prefix cache (DeltaNet + KV)</text>
+  <rect x="442" y="164" width="404" height="26" class="pill" />
+  <text x="454" y="181" class="mono-dim">Reset rope_deltas = None per call (exact mRoPE)</text>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="450" y1="204" x2="450" y2="248" class="line-accent" marker-end="url(#arr)" />
+  <rect x="165" y="213" width="570" height="24" rx="12" fill="#121826" stroke="#2c3a5c" stroke-width="1" />
+  <text x="450" y="229" text-anchor="middle" class="accent-txt">expand_hybrid_cache(Q)  |  1 batch row per question  |  0 sibling leakage</text>
+
+  <!-- Stage 2 -->
+  <rect x="36" y="254" width="828" height="234" class="card-accent" />
+  <text x="58" y="284" class="h3">2. Parallel Question Fan-Out + 256-dim Bilinear PointerHead</text>
+  <rect x="58" y="296" width="480" height="24" rx="6" fill="#101522" stroke="#2c3a5c" stroke-width="1" />
+  <text x="70" y="312" class="accent-txt">logit[i] = (W_k * h_opt[i]) dot (W_q * h_decide) / sqrt(256)</text>
+  <text x="58" y="340" class="body">All Q questions read the frozen state cache simultaneously. Each option's boundary hidden state is matched against the</text>
+  <text x="58" y="358" class="body">final Decision token, scaled by one temperature dial per primitive, and rounded to 2 decimals matching /v1/systemone.</text>
+
+  <!-- 3 primitive cards -->
+  <rect x="58" y="374" width="248" height="96" class="pill" />
+  <text x="76" y="399" class="h3">noul</text>
+  <text x="220" y="399" class="mono-dim">T = 0.80</text>
+  <text x="76" y="421" class="body">Binary probability (2 options)</text>
+  <text x="76" y="443" class="mono-dim">{"type": "noul",</text>
+  <text x="76" y="459" class="green-txt"> "noul": 0.98}</text>
+
+  <rect x="326" y="374" width="248" height="96" class="pill" />
+  <text x="344" y="399" class="h3">choice</text>
+  <text x="488" y="399" class="mono-dim">T = 0.78</text>
+  <text x="344" y="421" class="body">2 to 255 options natively</text>
+  <text x="344" y="443" class="mono-dim">conf = (K*p_max - 1)/(K - 1)</text>
+  <text x="344" y="459" class="green-txt">argmax + 2-dp probabilities</text>
+
+  <rect x="594" y="374" width="248" height="96" class="pill" />
+  <text x="612" y="399" class="h3">score</text>
+  <text x="756" y="399" class="mono-dim">T = 1.39</text>
+  <text x="612" y="421" class="body">Ordered rubric: E[i] = sum(i*p_i)</text>
+  <text x="612" y="443" class="mono-dim">conf = 1 - min MAD / unif MAD</text>
+  <text x="612" y="459" class="green-txt">expected score + legend</text>
+</svg>

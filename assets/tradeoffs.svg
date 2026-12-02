@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-label="Long-context scaling curve and tradeoffs: open 9B PointerHead wins on short calls, calibration, privacy, and fine-tuning; hosted Jev wins on 16k documents, MMLU, and burst concurrency">
+  <defs>
+    <style>
+      .bg { fill: #0e1015; }
+      .panel { fill: #161922; stroke: #2a2f3d; stroke-width: 1.2; rx: 12; }
+      .title { font: 600 21px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #f3f5f8; letter-spacing: -0.4px; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #9aa3b2; }
+      .sec-g { font: 600 14.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #4ade80; }
+      .sec-b { font: 600 14.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #38bdf8; }
+      .k { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #e6ebf2; }
+      .v { font: 500 12px 'DejaVu Sans Mono', ui-monospace, monospace; fill: #9aa3b2; }
+      .ax { font: 400 11.5px 'DejaVu Sans Mono', ui-monospace, monospace; fill: #8b95a7; }
+      .grid { stroke: #252b38; stroke-width: 1; }
+      .sep { stroke: #252b38; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect class="bg" width="900" height="480" rx="16" />
+
+  <text x="36" y="44" class="title">Where open weights win vs where hosted Jev still wins</text>
+  <text x="36" y="66" class="sub">Both scale linearly with context, but Jev's sparse 3B-active MoE + fused H100/B200 kernels stay 3.1x faster at 16k tokens.</text>
+
+  <!-- Top chart panel: linear Y axis 0..2000 ms (y=234 -> 0ms, y=106 -> 2000ms; scale = 0.064 px/ms) -->
+  <rect x="36" y="84" width="828" height="184" class="panel" />
+  <line x1="94" y1="106" x2="836" y2="106" class="grid" />
+  <line x1="94" y1="138" x2="836" y2="138" class="grid" />
+  <line x1="94" y1="170" x2="836" y2="170" class="grid" />
+  <line x1="94" y1="202" x2="836" y2="202" class="grid" />
+  <line x1="94" y1="234" x2="836" y2="234" stroke="#363e52" stroke-width="1.2" />
+
+  <text x="84" y="110" text-anchor="end" class="ax">2000ms</text>
+  <text x="84" y="142" text-anchor="end" class="ax">1500ms</text>
+  <text x="84" y="174" text-anchor="end" class="ax">1000ms</text>
+  <text x="84" y="206" text-anchor="end" class="ax">500ms</text>
+  <text x="84" y="238" text-anchor="end" class="ax">0ms</text>
+
+  <!-- Linear X axis: 0k=94 .. 16k=826 (45.75 px/kTok): 0.4k=112, 1k=140, 4k=277, 8k=460, 16k=826 -->
+  <text x="112" y="254" text-anchor="middle" class="ax">0.4k</text>
+  <text x="277" y="254" text-anchor="middle" class="ax">4k</text>
+  <text x="460" y="254" text-anchor="middle" class="ax">8k</text>
+  <text x="826" y="254" text-anchor="middle" class="ax">16k tokens</text>
+
+  <!-- 9B eager L40S: (0.4k,132 -> y=225.6), (1k,190 -> 221.8), (4k,420 -> 207.1), (8k,856 -> 179.2), (16k,1698 -> 125.3) -->
+  <polyline fill="none" stroke="#4f7cff" stroke-width="2.8" points="112,226 140,222 277,207 460,179 826,125" />
+  <circle cx="112" cy="226" r="4" fill="#4f7cff" />
+  <circle cx="277" cy="207" r="4" fill="#4f7cff" />
+  <circle cx="460" cy="179" r="4" fill="#4f7cff" />
+  <circle cx="826" cy="125" r="4" fill="#4f7cff" />
+  <text x="816" y="116" text-anchor="end" font-family="'DejaVu Sans Mono',monospace" font-size="12" font-weight="600" fill="#7aa2ff">9B eager PyTorch on L40S: 1,698 ms (~100 ms/kTok)</text>
+
+  <!-- Jev hosted: (0.4k,239 -> 218.7), (1k,243 -> 218.4), (4k,298 -> 214.9), (8k,364 -> 210.7), (16k,543 -> 199.2) -->
+  <polyline fill="none" stroke="#9aa3b2" stroke-width="2.6" stroke-dasharray="6 4" points="112,219 140,218 277,215 460,211 826,199" />
+  <circle cx="112" cy="219" r="4" fill="#9aa3b2" />
+  <circle cx="277" cy="215" r="4" fill="#9aa3b2" />
+  <circle cx="460" cy="211" r="4" fill="#9aa3b2" />
+  <circle cx="826" cy="199" r="4" fill="#9aa3b2" />
+  <text x="816" y="189" text-anchor="end" font-family="'DejaVu Sans Mono',monospace" font-size="12" font-weight="600" fill="#c8d1e0">jev-1.14.0 hosted: 543 ms (~15.4 ms/kTok)</text>
+
+  <!-- Bottom 2 tradeoff cards -->
+  <rect x="36" y="284" width="406" height="164" class="panel" />
+  <text x="54" y="310" class="sec-g">Open 9B PointerHead wins</text>
+  <line x1="54" y1="320" x2="424" y2="320" class="sep" />
+  <text x="54" y="342" class="k">Domain fine-tuned verifiers</text><text x="424" y="342" text-anchor="end" class="v">99.4% vs 76.5%</text>
+  <text x="54" y="366" class="k">7 of 8 unseen text datasets</text><text x="424" y="366" text-anchor="end" class="v">82.2% vs 80.7%</text>
+  <text x="54" y="390" class="k">Calibration (ECE / 2-dp NLL)</text><text x="424" y="390" text-anchor="end" class="v">0.058 vs 0.071</text>
+  <text x="54" y="414" class="k">Short text &amp; image live HTTP</text><text x="424" y="414" text-anchor="end" class="v">1.38-1.59x faster</text>
+  <text x="54" y="436" class="k">Data privacy &amp; VPC control</text><text x="424" y="436" text-anchor="end" class="v">1x 24-48GB GPU</text>
+
+  <rect x="458" y="284" width="406" height="164" class="panel" />
+  <text x="476" y="310" class="sec-b">Hosted Jev still wins</text>
+  <line x1="476" y1="320" x2="846" y2="320" class="sep" />
+  <text x="476" y="342" class="k">Single-pass academic QA</text><text x="846" y="342" text-anchor="end" class="v">MMLU 89.7% vs 64.7%</text>
+  <text x="476" y="366" class="k">16k-32k long documents</text><text x="846" y="366" text-anchor="end" class="v">543ms vs 1,698ms</text>
+  <text x="476" y="390" class="k">High-concurrency burst load</text><text x="846" y="390" text-anchor="end" class="v">Fleet vs 1 GPU lock</text>
+  <text x="476" y="414" class="k">Image bounding boxes (box)</text><text x="846" y="414" text-anchor="end" class="v">Not in v1 replica</text>
+  <text x="476" y="436" class="k">Zero GPU infrastructure</text><text x="846" y="436" text-anchor="end" class="v">Managed API</text>
+</svg>

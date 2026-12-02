@@ -1,0 +1,19 @@
+[project]
+name = "open-systemone"
+version = "0.1.0"
+description = "Open-source multimodal System One decision model (Qwen3.5 + single-pass bilinear PointerHead + /v1/systemone FastAPI server)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.6",
+    "transformers>=4.51",
+    "peft>=0.14",
+    "accelerate>=1.0",
+    "einops>=0.8",
+    "pillow>=10.0",
+    "scipy>=1.13",
+    "numpy>=1.26",
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+]
