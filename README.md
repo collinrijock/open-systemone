@@ -6,7 +6,6 @@ Instead of decoding prose or JSON token-by-token, it reads your `state` (text, J
 
 - **Blog post:** [What TypeSafe's Jev probably is, and what happens when you open source it](https://collinrijock.com/essays/rebuilding-typesafe-jev)
 - **White paper:** [Rebuilding System One: An Open Multimodal Pointer-Head Alternative to Jev](https://whitepapers.exowatt.com/papers/open-systemone/)
-- **Weights (Hugging Face):** `CollinR/open-systemone-qwen3.5-9b-pointer`
 
 ![Architecture](assets/architecture.png)
 
